@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    grid_intelligence_pipeline:
+      name: grid_intelligence_pipeline
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      root_path: ../src/pipelines/grid_intelligence
+      libraries:
+        - glob:
+            include: ../src/pipelines/grid_intelligence/transformations/**
+      configuration:
+        catalogo: ${var.catalog}
+        schema_bronze: bronze
+        schema_silver: silver
+        schema_gold: gold
+        volume_landing: /Volumes/${var.catalog}/raw/landing
+        duracao_minima_interrupcao_min: "3"
