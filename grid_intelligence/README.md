@@ -61,3 +61,12 @@ with this project. It's also possible to interact with it directly using the CLI
    ```
    $ uv run pytest
    ```
+
+## Setup e Reset de Catálogo
+
+> **ATENÇÃO — COMANDO DESTRUTIVO:** O comando abaixo remove permanentemente o catálogo, todos os seus schemas, tabelas, volumes e arquivos armazenados neles (`CASCADE`), sem pedir confirmação. Use apenas se quiser recomeçar o ambiente do zero.
+
+```bash
+databricks experimental aitools tools query --profile grid_intelligence \
+  "DROP CATALOG IF EXISTS grid_dev CASCADE"
+```
